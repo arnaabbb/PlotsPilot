@@ -375,15 +375,27 @@ export const ChartRenderer: React.FC<Props> = ({
 
   const effectiveYKey = chartType === "histogram" ? (yAxis || "Frequency") : (yAxis || "Value");
 
-  const tooltipContentStyle: React.CSSProperties = {
-    backgroundColor: isDark ? "#0f172a" : "#ffffff",
-    borderColor: isDark ? "#334155" : "#e2e8f0",
-    borderRadius: "12px",
-    color: isDark ? "#f8fafc" : "#0f172a",
-    boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.4)",
-    fontSize: "12px",
-    fontWeight: 600,
-    padding: "8px 12px",
+  const tooltipTextColor = isDark ? "#f8fafc" : "#0f172a";
+
+  const tooltipProps = {
+    contentStyle: {
+      backgroundColor: isDark ? "#0f172a" : "#ffffff",
+      borderColor: isDark ? "#334155" : "#e2e8f0",
+      borderRadius: "12px",
+      color: tooltipTextColor,
+      boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.4)",
+      fontSize: "12px",
+      fontWeight: 600,
+      padding: "8px 12px",
+    } satisfies React.CSSProperties,
+    itemStyle: {
+      color: tooltipTextColor,
+    } satisfies React.CSSProperties,
+    labelStyle: {
+      color: isDark ? "#cbd5e1" : "#334155",
+      fontWeight: 700,
+      marginBottom: "4px",
+    } satisfies React.CSSProperties,
   };
 
   const axisTickColor = isDark ? "#94a3b8" : "#64748b";
@@ -401,7 +413,7 @@ export const ChartRenderer: React.FC<Props> = ({
             stroke={isDark ? "#090d16" : "#ffffff"}
             content={<CustomizedTreemapContent colors={colors} isDark={isDark} />}
           >
-            <Tooltip contentStyle={tooltipContentStyle} />
+            <Tooltip {...tooltipProps} />
           </Treemap>
         </ResponsiveContainer>
       </div>
@@ -424,7 +436,7 @@ export const ChartRenderer: React.FC<Props> = ({
               fill={primaryColor}
               fillOpacity={0.5}
             />
-            <Tooltip contentStyle={tooltipContentStyle} />
+            <Tooltip {...tooltipProps} />
             <Legend wrapperStyle={{ color: axisTickColor, fontSize: 12, paddingTop: 10 }} />
           </RadarChart>
         </ResponsiveContainer>
@@ -438,7 +450,7 @@ export const ChartRenderer: React.FC<Props> = ({
       <ResponsiveContainer width="100%" height="100%">
         {chartType === "pie" || chartType === "donut" ? (
           <PieChart>
-            <Tooltip contentStyle={tooltipContentStyle} />
+            <Tooltip {...tooltipProps} />
             <Legend wrapperStyle={{ color: axisTickColor, fontSize: 12, paddingTop: 12 }} />
             <Pie
               data={chartData}
@@ -464,7 +476,7 @@ export const ChartRenderer: React.FC<Props> = ({
               tick={{ fill: axisTickColor, fontSize: 11 }}
               tickFormatter={(v) => (typeof v === "number" ? formatNumber(v) : v)}
             />
-            <Tooltip contentStyle={tooltipContentStyle} />
+            <Tooltip {...tooltipProps} />
             <Legend wrapperStyle={{ color: axisTickColor, fontSize: 12, paddingTop: 8 }} />
             <Bar dataKey={effectiveYKey} fill={primaryColor} radius={[6, 6, 0, 0]}>
               {chartData.map((_, index) => (
@@ -482,7 +494,7 @@ export const ChartRenderer: React.FC<Props> = ({
               tick={{ fill: axisTickColor, fontSize: 11 }}
               tickFormatter={(v) => (typeof v === "number" ? formatNumber(v) : v)}
             />
-            <Tooltip contentStyle={tooltipContentStyle} />
+            <Tooltip {...tooltipProps} />
             <Legend wrapperStyle={{ color: axisTickColor, fontSize: 12, paddingTop: 8 }} />
             <Line
               type="monotone"
@@ -504,7 +516,7 @@ export const ChartRenderer: React.FC<Props> = ({
               tick={{ fill: axisTickColor, fontSize: 11 }}
               tickFormatter={(v) => (typeof v === "number" ? formatNumber(v) : v)}
             />
-            <Tooltip cursor={{ strokeDasharray: "3 3" }} contentStyle={tooltipContentStyle} />
+            <Tooltip cursor={{ strokeDasharray: "3 3" }} {...tooltipProps} />
             <Legend wrapperStyle={{ color: axisTickColor, fontSize: 12, paddingTop: 8 }} />
             <Scatter name={`${yAxis} vs ${xAxis}`} data={chartData} fill={primaryColor} />
           </ScatterChart>
@@ -524,7 +536,7 @@ export const ChartRenderer: React.FC<Props> = ({
               tick={{ fill: axisTickColor, fontSize: 11 }}
               tickFormatter={(v) => (typeof v === "number" ? formatNumber(v) : v)}
             />
-            <Tooltip contentStyle={tooltipContentStyle} />
+            <Tooltip {...tooltipProps} />
             <Legend wrapperStyle={{ color: axisTickColor, fontSize: 12, paddingTop: 8 }} />
             <Area
               type="monotone"
