@@ -60,7 +60,7 @@ function inferColumnMetadata(data: CSVRow[]): ColumnMeta[] {
       variableType = uniqueValues.size > 10 || distinctRatio > 0.3 ? "continuous" : "discrete";
     }
 
-    return { name: colName, dataType, variableType, sampleValues };
+    return { name: colName, dataType, variableType, uniqueCount: uniqueValues.size, sampleValues };
   });
 }
 

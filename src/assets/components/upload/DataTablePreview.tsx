@@ -253,6 +253,7 @@ export const DataTablePreview: React.FC<Props> = ({
 
       let isResultNumeric = true;
       const sampleValues: any[] = [];
+      const uniqueValues = new Set<any>();
 
       const updated = data.map((row, idx) => {
         let evaluatedExpr = formulaExpression;
@@ -282,15 +283,20 @@ export const DataTablePreview: React.FC<Props> = ({
         if (typeof result !== "number" || isNaN(result)) {
           isResultNumeric = false;
         }
+        const formattedResult =
+          typeof result === "number" && !Number.isInteger(result)
+            ? Number(result.toFixed(4))
+            : result;
+        if (formattedResult !== null && formattedResult !== undefined && String(formattedResult).trim() !== "") {
+          uniqueValues.add(formattedResult);
+        }
         if (idx < 5) {
           sampleValues.push(result);
         }
 
         return {
           ...row,
-          [trimmedColName]: typeof result === "number" && !Number.isInteger(result)
-            ? Number(result.toFixed(4))
-            : result,
+          [trimmedColName]: formattedResult,
         };
       });
 
@@ -303,6 +309,7 @@ export const DataTablePreview: React.FC<Props> = ({
           name: trimmedColName,
           dataType: isResultNumeric ? "number" : "string",
           variableType: isResultNumeric ? "continuous" : "discrete",
+          uniqueCount: uniqueValues.size,
           sampleValues,
         };
         onColumnsChange([...columns, newMeta]);

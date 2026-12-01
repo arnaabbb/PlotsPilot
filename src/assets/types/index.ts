@@ -1,13 +1,33 @@
+export type ColumnDataType = "string" | "number" | "date" | "boolean";
+
 export type VariableType = "discrete" | "continuous";
 
 export interface ColumnMeta {
   name: string;
-  dataType: "string" | "number" | "date" | "boolean";
+  dataType: ColumnDataType;
   variableType: VariableType;
+  uniqueCount: number;
+  min?: number;
+  max?: number;
   sampleValues: any[];
 }
 
 export type CSVRow = Record<string, any>;
+
+export interface DataBin {
+  range: string;
+  count: number;
+  binStart: number;
+  binEnd: number;
+}
+
+export interface MetricSummary {
+  sum: number;
+  avg: number;
+  min: number;
+  max: number;
+  count: number;
+}
 
 export type ChartType =
   | "bar"
@@ -48,17 +68,6 @@ export interface DashboardWidget {
   palette: ThemePalette;
   showGrid: boolean;
   showBrush: boolean;
-}
-
-export interface DashboardWidget {
-  id: string;
-  title: string;
-  xAxis: string;
-  yAxis: string;
-  chartType: ChartType;
-  palette: ThemePalette;
-  showGrid: boolean;
-  showBrush: boolean;
-  width?: number | string;   // Add this
-  height?: number | string;  // Add this
+  width?: number | string;
+  height?: number | string;
 }

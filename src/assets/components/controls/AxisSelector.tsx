@@ -27,7 +27,7 @@ export const AxisSelector: React.FC<Props> = ({
         >
           {columns.map((c) => (
             <option key={c.name} value={c.name}>
-              {c.name} ({c.type})
+              {c.name} ({c.dataType})
             </option>
           ))}
         </select>
@@ -42,7 +42,7 @@ export const AxisSelector: React.FC<Props> = ({
         >
           {columns.map((c) => (
             <option key={c.name} value={c.name}>
-              {c.name} ({c.type})
+              {c.name} ({c.dataType})
             </option>
           ))}
         </select>

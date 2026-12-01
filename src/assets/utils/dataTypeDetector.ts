@@ -96,6 +96,7 @@ export function inferColumnMetadata(data: CSVRow[]): ColumnMeta[] {
       name: colName,
       dataType,
       variableType,
+      uniqueCount: uniqueValues.size,
       sampleValues,
     };
   });

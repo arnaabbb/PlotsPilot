@@ -72,6 +72,7 @@ export const analyzeColumnVariables = (
       uniqueCount,
       min,
       max,
+      sampleValues: rawValues.slice(0, 5),
     };
   });
 };
